@@ -1,0 +1,12 @@
+[nginx-http-auth]
+enabled  = true
+backend  = systemd
+logpath  = /var/log/nginx/error.log
+action   = %(action_)s
+           sendmail-whois[name=nginx, dest=root]
+
+[wordpress]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/access.log
+findtime = 10 minutse

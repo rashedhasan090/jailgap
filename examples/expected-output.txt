@@ -1,0 +1,37 @@
+jailgap 0.1.0: 6 file(s) in load order, 3 enabled jail(s): nginx-http-auth, ngnix-http-auth, wordpress
+  1. paths-common.conf
+  2. jail.conf
+  3. jail.d/defaults-debian.conf
+  4. jail.local
+  5. jail.d/web.local
+  6. jail.d/zz-override.local
+ERROR action-missing         jail.d/web.local:5  [nginx-http-auth] action 'sendmail-whois' has no action.d/sendmail-whois.conf; nothing gets banned
+ERROR broad-ignoreip         jail.local:2  [nginx-http-auth, ngnix-http-auth, wordpress] 52.0.0.0/8 exempts 16,777,216 addresses from banning
+ERROR filter-missing         jail.local:11  [ngnix-http-auth] filter 'ngnix-http-auth' (defaults to the jail name) has no filter.d/ngnix-http-auth.conf; the jail fails to start
+ERROR logpath-unset          jail.local:11  [ngnix-http-auth] backend 'auto' needs a logpath but none is set
+ERROR bad-bool               jail.local:14  [recidive] enabled = 'yes please' is not a boolean (use true/false)
+ERROR filter-missing         jail.d/web.local:9  [wordpress] filter 'wordpress' (defaults to the jail name) has no filter.d/wordpress.conf; the jail fails to start
+ERROR logpath-missing        jail.d/web.local:11  [wordpress] no file matches logpath '/var/log/nginx/access.log' under examples/rootfs; fail2ban refuses to start this jail
+ERROR bad-time               jail.d/web.local:12  [wordpress] findtime = '10 minutse' is not a fail2ban time (e.g. 600, 10m, 1h 30m, -1)
+WARN  logpath-ignored        jail.d/web.local:4  [nginx-http-auth] backend is systemd, so logpath is ignored; matching relies on journalmatch
+WARN  broad-ignoreip         jail.local:2  [nginx-http-auth, ngnix-http-auth, wordpress] 10.0.0.0/8 exempts 16,777,216 internal addresses from banning; one compromised internal host can brute-force freely
+WARN  typo-jail              jail.local:11  [ngnix-http-auth] [ngnix-http-auth] is not a jail defined in any .conf file (did you mean [nginx-http-auth]?); settings here do not reach [nginx-http-auth]
+WARN  disabled-by-later-file jail.d/zz-override.local:3  [sshd] enabled = 'false' overrides 'true' from jail.local:5 (later in fail2ban load order wins)
+WARN  override-weakens       jail.d/zz-override.local:4  [sshd] bantime = '10m' overrides '1d' from jail.local:6 (later in fail2ban load order wins)
+WARN  typo-option            jail.local:7  [sshd] unknown option 'maxretries' (did you mean 'maxretry'?); fail2ban keeps it as a plain variable and the real 'maxretry' stays at its inherited value
+INFO  override               jail.d/web.local:4  [nginx-http-auth] logpath = '/var/log/nginx/error.log' overrides '%(nginx_error_log)s' from jail.conf:24 (later in fail2ban load order wins)
+INFO  dns-ignoreip           jail.local:2  [nginx-http-auth, ngnix-http-auth, wordpress] 'office.example.com' is a hostname: fail2ban resolves it with DNS at check time, so whoever controls that DNS record controls the allow list
+
+effective settings for [sshd]
+  enabled    = false   (jail.d/zz-override.local:3 [sshd])
+  backend    = auto   (jail.conf:10 [DEFAULT])
+  logpath    = /var/log/auth.log   (jail.conf:20 [sshd])
+  action     = iptables-multiport[port="ssh", protocol="tcp"]   (jail.conf:14 [DEFAULT])
+  banaction  = iptables-multiport   (jail.conf:12 [DEFAULT])
+  port       = ssh   (jail.conf:19 [sshd])
+  maxretry   = 5   (jail.conf:9 [DEFAULT])
+  findtime   = 10m   (jail.conf:8 [DEFAULT])
+  bantime    = 10m   (jail.d/zz-override.local:4 [sshd])
+  ignoreip   = 127.0.0.1/8 ::1 10.0.0.0/8 52.0.0.0/8 office.example.com   (jail.local:2 [DEFAULT])
+
+8 error(s), 6 warning(s), 2 info

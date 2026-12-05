@@ -1,0 +1,14 @@
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 10.0.0.0/8 52.0.0.0/8 office.example.com
+
+[sshd]
+enabled  = true
+bantime  = 1d
+maxretries = 3
+mode = aggressive
+
+[ngnix-http-auth]
+enabled = true
+
+[recidive]
+enabled = yes please

@@ -1,0 +1,4 @@
+# dropped in by a config-management role years ago
+[sshd]
+enabled = false
+bantime = 10m
